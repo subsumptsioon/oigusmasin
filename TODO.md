@@ -10,7 +10,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
 
 ## Must fix
 
-1. [ ] **Nightly data update fails to push to `release` (or would overwrite it with `dev`)** (`.github/workflows/update-data.yml:L145-151`)
+1. [x] **Nightly data update fails to push to `release` (or would overwrite it with `dev`)** (`.github/workflows/update-data.yml:L145-151`)
    - **What this is:** A daily background job that scrapes the government narcotics list, commits `data.json` to `dev`, and pushes the update to the live `release` branch.
    - **Problem:** It checks out `dev`, commits `data.json`, and runs `git push origin HEAD:release`. Because `release` has a separate commit history containing only comment-stripped site files, git rejects the push as a non-fast-forward error (and if forced, it would overwrite the clean `release` branch with the full `dev` repository).
    - **Fix:** Check out `origin/release` into a temporary git worktree (a second folder linked to the repository), copy the new `data.json` into it, commit, and push `HEAD:release`.

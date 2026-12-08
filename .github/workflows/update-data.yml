@@ -145,10 +145,17 @@ jobs:
           git add data.json
           git commit -m "chore: update data.json (${SUMMARY}) [skip ci]"
           git push
-          # The release branch is regenerated from dev, so the same commit has to
-          # land on both. Pushing to release alone would be reverted by the next
-          # release run, and the live site would silently serve a stale list.
-          git push origin HEAD:release
+
+          # release has its own history and ships only site files, so update its
+          # data.json from a release-based worktree instead of pushing dev to it.
+          git fetch origin release
+          git worktree add --detach "$RUNNER_TEMP/release-update" origin/release
+          cp data.json "$RUNNER_TEMP/release-update/data.json"
+          git -C "$RUNNER_TEMP/release-update" add data.json
+          if ! git -C "$RUNNER_TEMP/release-update" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/release-update" commit -m "chore: update data.json (${SUMMARY}) [skip ci]"
+          fi
+          git -C "$RUNNER_TEMP/release-update" push origin HEAD:release
 
           # A release PR was cut from the tip *before* this commit. This repo
           # squash-merges, so merging it now would put the old data.json back
