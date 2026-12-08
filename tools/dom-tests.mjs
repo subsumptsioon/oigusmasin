@@ -34,6 +34,7 @@ const CHECKS = [
   { page: "isikukood.html", label: "calcAge: normal case unchanged", expr: "calcAge({y:2000,m:5,d:10},{y:2026,m:9,d:26})", expect: { years: 26, months: 4, days: 16 } },
   { page: "isikukood.html", label: "calcAge: never negative", expr: "(()=>{for(let y=1990;y<=2001;y++)for(let m=1;m<=12;m++)for(let d=1;d<=31;d++){const bd=new Date(y,m-1,d);if(bd.getMonth()!==m-1||bd.getDate()!==d)continue;for(let rm=1;rm<=12;rm++)for(let rd=1;rd<=31;rd++){const r=new Date(y+30,rm-1,rd);if(r.getMonth()!==rm-1||r.getDate()!==rd)continue;const a=calcAge({y,m,d},{y:y+30,m:rm,d:rd});if(a.years<0||a.months<0||a.days<0)return false;}}return true;})()", expect: true },
   { page: "isikukood.html", label: "parseDMY: rejects impossible dates", expr: "[parseDMY('31.02.2020'), parseDMY('01.13.2020'), parseDMY('29.02.2020')]", expect: [null, null, { y: 2020, m: 2, d: 29 }] },
+  { page: "isikukood.html", label: "next birthday: leap day clamps to 28.02 in non-leap years", expr: "(()=>{state.source='dob';state.born={y:2020,m:2,d:29};state.ref={y:2026,m:1,d:1};render();return [/28\\.02\\.2026/.test(ageContent.textContent),/\\(58\\späeva pärast\\)/.test(ageContent.textContent)];})()", expect: [true, true] },
   // Regression: the clock jumps forward on 29.03.2026, so 26.03 -> 30.03 is 95
   // hours, not 96. Math.floor there called it 3 days. Asserted on the birthday
   // line only, so the check does not depend on the day it is run; the space

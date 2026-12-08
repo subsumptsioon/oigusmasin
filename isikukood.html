@@ -538,15 +538,19 @@
           // Birthday check
           const isBirthday = ref.m === born.m && ref.d === born.d;
           const nextBirthday = (() => {
+            const birthdayIn = (year) => {
+              const day = Math.min(born.d, new Date(year, born.m, 0).getDate());
+              return new Date(year, born.m - 1, day);
+            };
             let ny = ref.y;
-            const thisBD = new Date(ref.y, born.m - 1, born.d);
+            const thisBD = birthdayIn(ref.y);
             const refDt = new Date(ref.y, ref.m - 1, ref.d);
             if (thisBD <= refDt && !isBirthday) ny++;
             else if (isBirthday) ny++;
-            const bd = new Date(ny, born.m - 1, born.d);
+            const bd = birthdayIn(ny);
             // round, like totalDays: a DST switch makes the gap an hour short.
             const daysUntil = Math.round((bd - refDt) / 86400000);
-            return { date: { y: ny, m: born.m, d: born.d }, daysUntil };
+            return { date: { y: ny, m: born.m, d: bd.getDate() }, daysUntil };
           })();
 
           const ageStr =

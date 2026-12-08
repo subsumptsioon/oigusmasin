@@ -40,7 +40,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
    - **Fix:** Remove `(ei arvesta miinusmärke)` from `index.html:L31-32` or state that negative numbers are subtracted.
    - **If we skip it:** A user who trusts the page header will expect `-50 €` to be added as `+50 €` or skipped, while the calculator subtracts it.
 
-6. [ ] **Leap-day birthdays show a nonexistent date (`29.02`) in non-leap years** (`isikukood.html:L538-550`)
+6. [x] **Leap-day birthdays show a nonexistent date (`29.02`) in non-leap years** (`isikukood.html:L538-550`)
    - **What this is:** The next-birthday display and day countdown on the personal ID and age calculator page.
    - **Problem:** For a person born on `29.02.2020` checked on `01.01.2026`, `new Date(2026, 1, 29)` rolls over to March 1 for the day count, while `{ y: ny, m: born.m, d: born.d }` formats the date as `29.02.2026` — a date that does not exist in 2026. At the same time, `calcAge()` clamps the anniversary to `28.02.2026`, so the age and the birthday countdown disagree.
    - **Fix:** Clamp the birthday day to the target month's length (`const d = Math.min(born.d, new Date(ny, born.m, 0).getDate())`) and use `{ y: ny, m: born.m, d }` for both `thisBD`/`bd` and the displayed date.
