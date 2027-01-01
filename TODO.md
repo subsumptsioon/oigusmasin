@@ -120,7 +120,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Move one shared `addCalendarDuration` / `daysBetween` pair into `nav.js` (which every page already loads) and call it from both pages (-15 lines).
     - **If we skip it:** Any future calendar calculation tweak must be kept in sync across two files.
 
-18. [ ] **Redundant unit alternatives in `G_RE` and duplicate branch in `activeRe()`** (`rehkendaja-core.js:L34-37, L52-53`)
+18. [x] **Redundant unit alternatives in `G_RE` and duplicate branch in `activeRe()`** (`rehkendaja-core.js:L34-37, L52-53`)
     - **What this is:** The gram regex `G_RE` and mode selector `activeRe()` in `rehkendaja-core.js`.
     - **Problem:** `G_RE` repeats `gramm(?:i|ides)?|grammi|gramm|gram` twice even though `gramm(?:i|ides)?` already matches `gramm` and `grammi`, and `activeRe()` has `else if (mode === "n") re = N_RE; else re = N_RE;`.
     - **Fix:** Shorten the unit pattern to `gram(?:m(?:i|ides)?)?` and collapse the two `N_RE` branches in `activeRe()` into `else re = N_RE;` (-2 lines).
