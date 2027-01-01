@@ -48,6 +48,7 @@ const CHECKS = [
   { page: "narkonimekirjad.html", label: "highlight: query '<' escapes the mark", expr: "highlight('a < b', '<')", expect: "a <mark>&lt;</mark> b" },
   { page: "narkonimekirjad.html", label: "highlight: no entity match when absent", expr: "highlight('hello', 'zzz')", expect: "hello" },
   { page: "narkonimekirjad.html", label: "esc: escapes &<>", expr: "esc('a & b < c > d')", expect: "a &amp; b &lt; c &gt; d" },
+  { page: "narkonimekirjad.html", label: "search expands section and syncs aria-expanded", expr: "(async()=>{const s=document.getElementById('section1');toggleSection(1);s.classList.add('hidden');const inp=document.getElementById('search');inp.value=document.querySelector('#tbody1 tr').dataset.et;inp.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,150));return [s.classList.contains('hidden'),s.classList.contains('collapsed'),s.querySelector('.list-header').getAttribute('aria-expanded')];})()", expect: [false, false, "true"] },
 
   // index — detection, sum, exclusion round-trip
   { page: "index.html", label: "eur sum", expr: "(()=>{mode='eur';inputEl.value='1 234,56 € ning 89.50 €';update();return valSum.textContent;})()", expect: "1324,06\u00a0€" },

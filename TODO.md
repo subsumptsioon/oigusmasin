@@ -34,7 +34,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
    - **Fix:** Ignore clicks when text is selected (`if (inputEl.selectionStart !== inputEl.selectionEnd) return;`) and require a modifier key (such as Alt-click) inside the textarea, since clicking items in the results list on the right already toggles exclusion cleanly.
    - **If we skip it:** Users who click a number in the text box to edit or copy it accidentally cross it out of the sum.
 
-5. [ ] **Rehkendaja subtitle says it ignores minus signs while the code subtracts them** (`index.html:L30-33`)
+5. [x] **Rehkendaja subtitle says it ignores minus signs while the code subtracts them** (`index.html:L30-33`)
    - **What this is:** The user-facing rule description under the main heading on `index.html`.
    - **Problem:** The subtitle says `"Tuvastab ja liidab tekstis leiduvad arvud (ei arvesta miinusmärke)"` ("does not count minus signs"), but `rehkendaja-core.js` parses `-50 €` as `-50` and subtracts it from the total.
    - **Fix:** Remove `(ei arvesta miinusmärke)` from `index.html:L31-32` or state that negative numbers are subtracted.
@@ -80,7 +80,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Merge the two suffix branches in `EURO_RE` into `(?<num>${NUM_SRC})\s*(?:€|(?<word>eur|euro|eurot)\b)` and make `NUM_SRC` atomic via lookahead (`(?=(?<num>${NUM_SRC}))\k<num>`) so failed matches do not backtrack digit-by-digit.
     - **If we skip it:** Pasting a large number table or CSV column without units freezes the page for several seconds on every edit.
 
-12. [ ] **Search auto-expands collapsed narcotics lists without updating `aria-expanded`** (`narkonimekirjad.html:L494-499`)
+12. [x] **Search auto-expands collapsed narcotics lists without updating `aria-expanded`** (`narkonimekirjad.html:L494-499`)
     - **What this is:** When a user types a search query in `narkonimekirjad.html`, `runSearch()` automatically opens any collapsed list section that has matching rows.
     - **Problem:** Line 496 runs `section.classList.remove("hidden", "collapsed")` directly instead of calling `expandSection(list)`, leaving `aria-expanded="false"` on the `.list-header` button of a section that is now visibly open.
     - **Fix:** Call `expandSection(list)` when un-collapsing a section in `runSearch()`.
@@ -120,7 +120,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Move one shared `addCalendarDuration` / `daysBetween` pair into `nav.js` (which every page already loads) and call it from both pages (-15 lines).
     - **If we skip it:** Any future calendar calculation tweak must be kept in sync across two files.
 
-18. [ ] **Redundant unit alternatives in `G_RE` and duplicate branch in `activeRe()`** (`rehkendaja-core.js:L34-37, L52-53`)
+18. [x] **Redundant unit alternatives in `G_RE` and duplicate branch in `activeRe()`** (`rehkendaja-core.js:L34-37, L52-53`)
     - **What this is:** The gram regex `G_RE` and mode selector `activeRe()` in `rehkendaja-core.js`.
     - **Problem:** `G_RE` repeats `gramm(?:i|ides)?|grammi|gramm|gram` twice even though `gramm(?:i|ides)?` already matches `gramm` and `grammi`, and `activeRe()` has `else if (mode === "n") re = N_RE; else re = N_RE;`.
     - **Fix:** Shorten the unit pattern to `gram(?:m(?:i|ides)?)?` and collapse the two `N_RE` branches in `activeRe()` into `else re = N_RE;` (-2 lines).

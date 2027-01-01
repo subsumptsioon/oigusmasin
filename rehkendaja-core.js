@@ -36,7 +36,7 @@ const EURO_RE = new RegExp(
 // The second alternative deliberately omits the bare "g": a unit never precedes
 // its number ("g 1.5" is not a weight), which is why "10g5g" is also not found.
 const G_RE = new RegExp(
-  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gramm(?:i|ides)?|grammi|gramm|gram)\b|(?<unit>gramm(?:i|ides)?|grammi|gramm|gram)\b\s*(?<num>${NUM_SRC})|${NUM_SRC})`,
+  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gram(?:m(?:i|ides)?)?)\b|(?<unit>gram(?:m(?:i|ides)?)?)\b\s*(?<num>${NUM_SRC}))`,
   "giu",
 );
 
@@ -52,7 +52,6 @@ function activeRe() {
   let re;
   if (mode === "eur") re = EURO_RE;
   else if (mode === "g") re = G_RE;
-  else if (mode === "n") re = N_RE;
   else re = N_RE;
 
   re.lastIndex = 0;
