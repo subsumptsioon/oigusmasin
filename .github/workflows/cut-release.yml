@@ -29,8 +29,6 @@ jobs:
       # GitHub runner ships it under.
       - name: Install Chromium
         uses: browser-actions/setup-chromium@v1
-        with:
-          install-method: system
 
       - name: Build, gate, and open the release PR
         run: |
