@@ -80,7 +80,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Merge the two suffix branches in `EURO_RE` into `(?<num>${NUM_SRC})\s*(?:€|(?<word>eur|euro|eurot)\b)` and make `NUM_SRC` atomic via lookahead (`(?=(?<num>${NUM_SRC}))\k<num>`) so failed matches do not backtrack digit-by-digit.
     - **If we skip it:** Pasting a large number table or CSV column without units freezes the page for several seconds on every edit.
 
-12. [ ] **Search auto-expands collapsed narcotics lists without updating `aria-expanded`** (`narkonimekirjad.html:L494-499`)
+12. [x] **Search auto-expands collapsed narcotics lists without updating `aria-expanded`** (`narkonimekirjad.html:L494-499`)
     - **What this is:** When a user types a search query in `narkonimekirjad.html`, `runSearch()` automatically opens any collapsed list section that has matching rows.
     - **Problem:** Line 496 runs `section.classList.remove("hidden", "collapsed")` directly instead of calling `expandSection(list)`, leaving `aria-expanded="false"` on the `.list-header` button of a section that is now visibly open.
     - **Fix:** Call `expandSection(list)` when un-collapsing a section in `runSearch()`.
