@@ -23,9 +23,12 @@ const NUM_SRC = String.raw`[-\u2212]?[0-9](?:[0-9 .,\u00A0]*[0-9])?`;
 // a match and turn "COVID-19 EUR" into -19 €.
 const NOT_AFTER_WORD = String.raw`(?<![\p{L}\p{N}])`;
 
+// The final alternatives consume unitless numeric runs so exec() skips them
+// instead of restarting at every separator, which makes long pastes quadratic.
+
 // EURO — full expression highlight
 const EURO_RE = new RegExp(
-  String.raw`${NOT_AFTER_WORD}(?:€\s*(?<num>${NUM_SRC})|(?<num>${NUM_SRC})\s*€|(?<num>${NUM_SRC})\s*(?<word>eur|euro|eurot)\b|(?<word>eur|euro|eurot)\s*(?<num>${NUM_SRC}))`,
+  String.raw`${NOT_AFTER_WORD}(?:€\s*(?<num>${NUM_SRC})|(?<num>${NUM_SRC})\s*€|(?<num>${NUM_SRC})\s*(?<word>eur|euro|eurot)\b|(?<word>eur|euro|eurot)\s*(?<num>${NUM_SRC})|${NUM_SRC})`,
   "giu",
 );
 
@@ -33,7 +36,7 @@ const EURO_RE = new RegExp(
 // The second alternative deliberately omits the bare "g": a unit never precedes
 // its number ("g 1.5" is not a weight), which is why "10g5g" is also not found.
 const G_RE = new RegExp(
-  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gram(?:m(?:i|ides)?)?)\b|(?<unit>gram(?:m(?:i|ides)?)?)\b\s*(?<num>${NUM_SRC}))`,
+  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gram(?:m(?:i|ides)?)?)\b|(?<unit>gram(?:m(?:i|ides)?)?)\b\s*(?<num>${NUM_SRC})|${NUM_SRC})`,
   "giu",
 );
 

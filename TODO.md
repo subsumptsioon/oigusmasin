@@ -74,7 +74,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
 
 ## Should fix
 
-11. [ ] **Quadratic $O(n^2)$ freeze on long number sequences in Euro and Gram modes** (`rehkendaja-core.js:L23-38`)
+11. [x] **Quadratic $O(n^2)$ freeze on long number sequences in Euro and Gram modes** (`rehkendaja-core.js:L23-38`)
     - **What this is:** The regular expressions `EURO_RE` and `G_RE` that detect euro and gram amounts in pasted text.
     - **Problem:** On a long run of digits and commas/spaces without a unit (such as `"1" + ",9".repeat(16000)` or a pasted spreadsheet column), `EURO_RE` scans to the end, backtracks digit by digit twice (once for `\s*€` and once for `\s*(?<word>eur...)`), and repeats that full scan from every comma or space because `NOT_AFTER_WORD` (`(?<![\p{L}\p{N}])`) is true right after `,`, `.`, or space. A 64 KB numeric paste freezes the browser tab for ~5.7 seconds (`rehkendaja-test.html:L684-689`).
     - **Fix:** Merge the two suffix branches in `EURO_RE` into `(?<num>${NUM_SRC})\s*(?:€|(?<word>eur|euro|eurot)\b)` and make `NUM_SRC` atomic via lookahead (`(?=(?<num>${NUM_SRC}))\k<num>`) so failed matches do not backtrack digit-by-digit.
