@@ -34,7 +34,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
    - **Fix:** Ignore clicks when text is selected (`if (inputEl.selectionStart !== inputEl.selectionEnd) return;`) and require a modifier key (such as Alt-click) inside the textarea, since clicking items in the results list on the right already toggles exclusion cleanly.
    - **If we skip it:** Users who click a number in the text box to edit or copy it accidentally cross it out of the sum.
 
-5. [ ] **Rehkendaja subtitle says it ignores minus signs while the code subtracts them** (`index.html:L30-33`)
+5. [x] **Rehkendaja subtitle says it ignores minus signs while the code subtracts them** (`index.html:L30-33`)
    - **What this is:** The user-facing rule description under the main heading on `index.html`.
    - **Problem:** The subtitle says `"Tuvastab ja liidab tekstis leiduvad arvud (ei arvesta miinusmärke)"` ("does not count minus signs"), but `rehkendaja-core.js` parses `-50 €` as `-50` and subtracts it from the total.
    - **Fix:** Remove `(ei arvesta miinusmärke)` from `index.html:L31-32` or state that negative numbers are subtracted.
