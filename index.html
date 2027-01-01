@@ -114,7 +114,6 @@
       const btnN = document.getElementById("btn-n");
       const inputEl = document.getElementById("input-text");
       const highlightEl = document.getElementById("input-highlight");
-      const inputWrap = document.querySelector(".input-wrap");
 
       btnEur.addEventListener("click", () => setMode("eur"));
       btnG.addEventListener("click", () => setMode("g"));
@@ -321,11 +320,7 @@
 
       // ── Copy buttons ────────────────────────────────────────────────────────────
       copySumBtn.addEventListener("click", () => {
-        // Keep the amount glued to the unit (€ / g) with a non-breaking space (Word-safe paste)
-        copyButton(
-          copySumBtn,
-          valSum.textContent.replace(/ (?=[\u20acg])/g, "\u00A0"),
-        );
+        copyButton(copySumBtn, valSum.textContent);
       });
 
       copyListBtn.addEventListener("click", () => {
