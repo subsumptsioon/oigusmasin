@@ -180,15 +180,14 @@
         return pad2(d) + "." + pad2(m) + "." + y;
       }
 
-      // Date `n` months after `born`, clamping the day to the target month's
-      // length (e.g. 31 Jan + 1 month -> 28/29 Feb). Mirrors the rule used by
-      // addCalendarDuration in ennetähtaegne-vabastamine.html.
+      // Date `n` months after `born` clamped by the shared calendar helper.
       function addMonthsClamped(born, n) {
-        const total = born.m - 1 + n; // 0-based month index
-        const y = born.y + Math.floor(total / 12);
-        const m = ((total % 12) + 12) % 12;
-        const d = Math.min(born.d, new Date(y, m + 1, 0).getDate());
-        return new Date(y, m, d);
+        return addCalendarDuration(
+          new Date(born.y, born.m - 1, born.d),
+          0,
+          n,
+          0,
+        );
       }
 
       // Calculate full age between two {y,m,d} objects.
@@ -212,13 +211,12 @@
         };
       }
 
-      // Total days between two dates (ref - born).
-      // Math.round, not floor: the local-midnight difference is off by ±1h across
-      // a DST switch, and floor would drop a whole day there.
+      // Total days between two {y,m,d} objects (ref - born).
       function totalDays(born, ref) {
-        const a = new Date(born.y, born.m - 1, born.d);
-        const b = new Date(ref.y, ref.m - 1, ref.d);
-        return Math.round((b - a) / 86400000);
+        return daysBetween(
+          new Date(born.y, born.m - 1, born.d),
+          new Date(ref.y, ref.m - 1, ref.d),
+        );
       }
 
       // ── ID code logic ─────────────────────────────────────────────────────────────
