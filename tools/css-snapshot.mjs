@@ -76,7 +76,7 @@ const SELECTORS = [
   ".result-figure",
   ".result-figure--md",
   ".result-unit",
-  ".copy-btn",
+  "#copy-btn",
   ".field-label",
   ".duration-row",
   ".duration-sublabel",
@@ -108,8 +108,6 @@ const SELECTORS = [
   ".sum-value",
   ".count-value",
   ".unit-switcher",
-  ".unit-btn",
-  ".operator",
   ".panel-note",
   ".field-group",
   ".result-fraction",
@@ -126,7 +124,7 @@ const SELECTORS = [
   ".ref-section",
   ".control-row",
   "#ref-input",
-  ".ref-today-btn",
+  "#ref-today-btn",
   "#ref-calendar",
   ".age-main",
   ".age-detail",
@@ -168,7 +166,6 @@ const SELECTORS = [
 const PSEUDOS = [
   [".or-separator", "::before"],
   [".or-separator", "::after"],
-  [".header-chrome", "::after"],
 ];
 
 /* Runs in the page. Returns { key: value } flat pairs. */

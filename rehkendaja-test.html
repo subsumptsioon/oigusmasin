@@ -13,7 +13,6 @@
 
       <div class="page-content">
         <div class="topbar">
-          <div class="header-chrome"></div>
           <div class="header-main">
             <button
               class="btn btn--icon"
@@ -185,13 +184,6 @@
         "",
         "   ",
       ];
-
-      // A match in eur/g mode must carry its unit. Kept as data so the
-      // property suite stays independent of the regex sources.
-      const UNIT_TOKEN = {
-        eur: /€|eur|euro|eurot/i,
-        g: /(^|\s)(g\.?|gramm\w*)\b|\b(gramm\w*)\b(\s|$)/i,
-      };
 
       // ═════════════════════════════════════════════════════════════════════════════
       // SUITES
@@ -895,7 +887,6 @@
         );
         expect(formatValue(1.5, 1), "g ühik U+00A0").toContain("\u00A0g");
         setMode("n");
-        expect(unitShort(), "n režiimis ühikut pole").toEqual("");
         expect(
           /[€g]$/.test(formatValue(42, 0)),
           "n režiimis numbri järel ühikut pole",

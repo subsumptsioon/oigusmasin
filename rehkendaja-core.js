@@ -150,12 +150,6 @@ function formatValue(n, decimals) {
   return s;
 }
 
-function unitShort() {
-  if (mode === "eur") return "€";
-  if (mode === "g") return "g";
-  return "";
-}
-
 function formatNumeric(n, decimals) {
   return _formatNumber(n, decimals);
 }

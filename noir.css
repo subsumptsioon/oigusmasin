@@ -483,34 +483,6 @@ body {
   z-index: var(--z-sticky);
 }
 
-/* Chrome bar — a horizontally scrollable strip on narrow screens. The
-   scrollbar is hidden (it would break the sharp-corner look), so a
-   right-edge fade stands in as the "there is more" cue. The gradient is on a
-   pseudo-element pinned to the strip rather than as a background on
-   .header-chrome, because a background on a scroll container scrolls with the
-   content instead of staying put. */
-.header-chrome {
-  display: flex;
-  align-items: center;
-  border-bottom: var(--hairline);
-  overflow-x: auto;
-  scrollbar-width: none;
-  position: relative;
-}
-.header-chrome::-webkit-scrollbar {
-  display: none;
-}
-.header-chrome::after {
-  content: "";
-  position: sticky;
-  right: 0;
-  flex: 0 0 0;
-  align-self: stretch;
-  width: var(--sp-7);
-  background: linear-gradient(to right, transparent, var(--deep));
-  pointer-events: none;
-}
-
 /* Header main row */
 .header-main {
   display: flex;
