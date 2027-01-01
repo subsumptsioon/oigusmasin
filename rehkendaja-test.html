@@ -681,26 +681,31 @@
         }
       });
 
-      // A digit/comma run with no unit after it makes EURO_RE and G_RE rescan
-      // the run from every offset, which is quadratic: measured 26 / 90 / 361 /
-      // 1422 / 5669 ms for 4k / 8k / 16k / 32k / 64k characters. The bound below
-      // is deliberately far above the ~350 ms that 16k costs today, so it only
-      // fires on catastrophic (exponential) blowup; the quadratic case is
-      // tracked separately as a known performance issue.
+      // The final uncaptured NUM_SRC alternative consumes a unitless numeric run
+      // in one pass. A 64k run used to take seconds; 500 ms leaves ample CI
+      // headroom while rejecting the old quadratic behavior.
       suite("Regexi — jõudlus: ei ole katastrofaalselt aeglane", () => {
+        expect(
+          amounts("1,9,9 ilma ühikuta 5 EUR", "eur"),
+          "ühikuta jada ei peida hilisemat summat",
+        ).toEqual([5]);
+        expect(
+          amounts("1,9,9 ilma ühikuta 5 g", "g"),
+          "ühikuta jada ei peida hilisemat massi",
+        ).toEqual([5]);
         const run = (text, m) => {
           const t0 = Date.now();
           detect(text, m);
           return Date.now() - t0;
         };
         expect(
-          run("1" + ",9".repeat(16000), "eur"),
-          "16k-kohaline arvujada, eur",
-        ).toBeLessThan(5000);
+          run("1" + ",9".repeat(32000), "eur"),
+          "64k-märgia arvujada, eur",
+        ).toBeLessThan(500);
         expect(
-          run("1" + ",9".repeat(16000), "g"),
-          "16k-kohaline arvujada, g",
-        ).toBeLessThan(5000);
+          run("1" + ",9".repeat(32000), "g"),
+          "64k-märgia arvujada, g",
+        ).toBeLessThan(500);
         expect(run("x".repeat(200000) + " 5 EUR", "eur"), "200k märgia").toBeLessThan(
           5000,
         );
