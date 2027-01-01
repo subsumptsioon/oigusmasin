@@ -114,7 +114,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
 
 ## Nice to have
 
-17. [ ] **Duplicate month-clamping and day-count helpers across two pages** (`ennetahtaegne-vabastamine.html:L108-131`, `isikukood.html:L186-192, L218-222`)
+17. [x] **Duplicate month-clamping and day-count helpers across two pages** (`ennetahtaegne-vabastamine.html:L108-131`, `isikukood.html:L186-192, L218-222`)
     - **What this is:** Both `ennetahtaegne-vabastamine.html` (`addCalendarDuration`, `daysBetween`) and `isikukood.html` (`addMonthsClamped`, `totalDays`) implement month-end clamped date addition and daylight-saving-safe day counting.
     - **Problem:** The same calendar arithmetic is maintained in two separate inline scripts.
     - **Fix:** Move one shared `addCalendarDuration` / `daysBetween` pair into `nav.js` (which every page already loads) and call it from both pages (-15 lines).

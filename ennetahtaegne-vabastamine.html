@@ -102,34 +102,6 @@
         },
       ];
 
-      // ── Calendar arithmetic ───────────────────────────────────────────────────
-
-      // Last day of a given year/month (month is 0-indexed)
-      function lastDayOfMonth(year, month) {
-        return new Date(year, month + 1, 0).getDate();
-      }
-
-      // Add years, months, and days to a date using calendar rules:
-      //   1. Add (years×12 + months) months, clamping the day if the target
-      //      month is shorter than the source day.
-      //   2. Add remaining days linearly.
-      function addCalendarDuration(date, years, months, days) {
-        const totalMonths = date.getMonth() + years * 12 + months;
-        const y = date.getFullYear() + Math.floor(totalMonths / 12);
-        const m = ((totalMonths % 12) + 12) % 12; // guard against negatives
-        const d = Math.min(date.getDate(), lastDayOfMonth(y, m));
-        const result = new Date(y, m, d);
-        result.setDate(result.getDate() + days);
-        return result;
-      }
-
-      // Whole calendar days between two dates (time-of-day ignored)
-      function daysBetween(a, b) {
-        const d1 = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-        const d2 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
-        return Math.round((d2 - d1) / 86400000);
-      }
-
       // ── Computation ───────────────────────────────────────────────────────────
       function compute(startDate, years, months, days, num, den) {
         // Total sentence in actual calendar days

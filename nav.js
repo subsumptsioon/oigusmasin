@@ -1,7 +1,7 @@
 // ── nav.js ────────────────────────────────────────────────────────────────────
 // Single source of truth for sidebar navigation, plus the site-wide UI helpers
 // every page needs. Loaded by every page (npm run check enforces it).
-// Writes the sidebar, wires the mobile toggle, and defines copyButton().
+// Writes the sidebar, wires the mobile toggle, and defines shared UI/calendar helpers.
 // Usage: <script src="nav.js"></script> anywhere after the sidebar/overlay divs.
 //
 // To add a page:    add an entry to NAV_ITEMS below.
@@ -57,6 +57,27 @@ function copyButton(btn, text, confirmLabel) {
      * that looks busy and no longer is. */
     restore,
   );
+}
+
+// ── Calendar arithmetic ───────────────────────────────────────────────────────
+// Add months using calendar rules, clamping the day when the target month is
+// shorter than the source month, then add remaining days linearly.
+function addCalendarDuration(date, years, months, days) {
+  const totalMonths = date.getMonth() + years * 12 + months;
+  const y = date.getFullYear() + Math.floor(totalMonths / 12);
+  const m = ((totalMonths % 12) + 12) % 12;
+  const d = Math.min(date.getDate(), new Date(y, m + 1, 0).getDate());
+  const result = new Date(y, m, d);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
+// Whole calendar days between two dates. Math.round keeps a DST switch from
+// dropping or adding a day when local midnights are not exactly 24 hours apart.
+function daysBetween(a, b) {
+  const d1 = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  const d2 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((d2 - d1) / 86400000);
 }
 
 (function () {
