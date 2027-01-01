@@ -26,8 +26,7 @@
               <h1>Rehkendaja</h1>
               <div class="subtitle">
                 <span class="subtitle-label"
-                  >Tuvastab ja liidab tekstis leiduvad arvud (ei arvesta
-                  miinusmärke)</span
+                  >Tuvastab ja liidab-lahutab tekstis leiduvad arvud</span
                 >
               </div>
             </div>
@@ -106,7 +105,6 @@
       const btnN = document.getElementById("btn-n");
       const inputEl = document.getElementById("input-text");
       const highlightEl = document.getElementById("input-highlight");
-      const inputWrap = document.querySelector(".input-wrap");
 
       btnEur.addEventListener("click", () => setMode("eur"));
       btnG.addEventListener("click", () => setMode("g"));
@@ -310,10 +308,7 @@
       });
 
       copySumBtn.addEventListener("click", () => {
-        copyButton(
-          copySumBtn,
-          valSum.textContent.replace(/ (?=[\u20acg])/g, "\u00A0"),
-        );
+        copyButton(copySumBtn, valSum.textContent);
       });
 
       copyListBtn.addEventListener("click", () => {

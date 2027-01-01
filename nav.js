@@ -31,6 +31,22 @@ function copyButton(btn, text, confirmLabel) {
   );
 }
 
+function addCalendarDuration(date, years, months, days) {
+  const totalMonths = date.getMonth() + years * 12 + months;
+  const y = date.getFullYear() + Math.floor(totalMonths / 12);
+  const m = ((totalMonths % 12) + 12) % 12;
+  const d = Math.min(date.getDate(), new Date(y, m + 1, 0).getDate());
+  const result = new Date(y, m, d);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
+function daysBetween(a, b) {
+  const d1 = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+  const d2 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((d2 - d1) / 86400000);
+}
+
 (function () {
   const sidebar = document.getElementById("sidebar");
   if (!sidebar) return;
