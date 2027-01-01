@@ -89,6 +89,7 @@ const CHECKS = [
   { page: "index.html", label: "list is numbered from 01", expr: "(()=>{mode='eur';inputEl.value='1 € ja 2 € ja 3 €';update();return [...valList.querySelectorAll('.el-num')].map(el=>el.textContent);})()", expect: ["01", "02", "03"] },
 
   // karistuste-liitmine — duration carry
+  { page: "karistuste-liitmine.html", label: "zero defaults are placeholders", expr: "[...document.querySelectorAll('.duration-row input')].map(el=>[el.value,el.placeholder])", expect: Array(6).fill(["", "0"]) },
   { page: "karistuste-liitmine.html", label: "carry: 11m + 11m = 1y 10m", expr: "(()=>{const set=(id,v)=>document.getElementById(id).value=v;set('a-years',1);set('a-months',11);set('a-days',0);set('b-years',0);set('b-months',11);set('b-days',20);const r=compute();return {y:r.rYears,m:r.rMonths,d:r.rDays};})()", expect: { y: 2, m: 10, d: 20 } },
   { page: "karistuste-liitmine.html", label: "carry: 25 days -> 0m 25d", expr: "(()=>{const set=(id,v)=>document.getElementById(id).value=v;set('a-years',0);set('a-months',0);set('a-days',25);set('b-years',0);set('b-months',0);set('b-days',0);const r=compute();return {y:r.rYears,m:r.rMonths,d:r.rDays};})()", expect: { y: 0, m: 0, d: 25 } },
 
