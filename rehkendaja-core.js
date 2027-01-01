@@ -5,12 +5,12 @@ const NUM_SRC = String.raw`[-\u2212]?[0-9](?:[0-9 .,\u00A0]*[0-9])?`;
 const NOT_AFTER_WORD = String.raw`(?<![\p{L}\p{N}])`;
 
 const EURO_RE = new RegExp(
-  String.raw`${NOT_AFTER_WORD}(?:€\s*(?<num>${NUM_SRC})|(?<num>${NUM_SRC})\s*€|(?<num>${NUM_SRC})\s*(?<word>eur|euro|eurot)\b|(?<word>eur|euro|eurot)\s*(?<num>${NUM_SRC}))`,
+  String.raw`${NOT_AFTER_WORD}(?:€\s*(?<num>${NUM_SRC})|(?<num>${NUM_SRC})\s*€|(?<num>${NUM_SRC})\s*(?<word>eur|euro|eurot)\b|(?<word>eur|euro|eurot)\s*(?<num>${NUM_SRC})|${NUM_SRC})`,
   "giu",
 );
 
 const G_RE = new RegExp(
-  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gramm(?:i|ides)?|grammi|gramm|gram)\b|(?<unit>gramm(?:i|ides)?|grammi|gramm|gram)\b\s*(?<num>${NUM_SRC}))`,
+  String.raw`${NOT_AFTER_WORD}(?:(?<num>${NUM_SRC})\s*(?<unit>g\.?|gram(?:m(?:i|ides)?)?)\b|(?<unit>gram(?:m(?:i|ides)?)?)\b\s*(?<num>${NUM_SRC})|${NUM_SRC})`,
   "giu",
 );
 
@@ -23,7 +23,6 @@ function activeRe() {
   let re;
   if (mode === "eur") re = EURO_RE;
   else if (mode === "g") re = G_RE;
-  else if (mode === "n") re = N_RE;
   else re = N_RE;
 
   re.lastIndex = 0;
@@ -107,12 +106,6 @@ function formatValue(n, decimals) {
   if (mode === "eur") return s + "\u00A0\u20ac";
   if (mode === "g") return s + "\u00A0g";
   return s;
-}
-
-function unitShort() {
-  if (mode === "eur") return "€";
-  if (mode === "g") return "g";
-  return "";
 }
 
 function formatNumeric(n, decimals) {

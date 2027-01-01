@@ -342,28 +342,6 @@ body {
   z-index: var(--z-sticky);
 }
 
-.header-chrome {
-  display: flex;
-  align-items: center;
-  border-bottom: var(--hairline);
-  overflow-x: auto;
-  scrollbar-width: none;
-  position: relative;
-}
-.header-chrome::-webkit-scrollbar {
-  display: none;
-}
-.header-chrome::after {
-  content: "";
-  position: sticky;
-  right: 0;
-  flex: 0 0 0;
-  align-self: stretch;
-  width: var(--sp-7);
-  background: linear-gradient(to right, transparent, var(--deep));
-  pointer-events: none;
-}
-
 .header-main {
   display: flex;
   align-items: center;
@@ -656,6 +634,7 @@ main {
 }
 
 .field-label--spaced {
+  display: block;
   margin-bottom: var(--sp-2);
 }
 

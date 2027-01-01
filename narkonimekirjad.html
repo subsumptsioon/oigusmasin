@@ -453,7 +453,10 @@
 
             if (q) {
               if (vis === 0) section.classList.add("hidden");
-              else section.classList.remove("hidden", "collapsed");
+              else {
+                section.classList.remove("hidden");
+                expandSection(list);
+              }
             } else {
               section.classList.remove("hidden");
             }
