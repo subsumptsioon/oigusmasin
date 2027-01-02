@@ -7,8 +7,8 @@
  * runner loads each affected page once and evaluates assertions in its global
  * scope. No npm deps: drives Chromium over CDP via Node's built-in WebSocket.
  *
- * Requires `chromium` on PATH (not wired into `npm run verify`/CI, which run
- * dependency-free Node checks only).
+ * Requires `chromium` on PATH. Not part of `npm run verify`; CI installs
+ * Chromium before running this suite.
  *
  * Usage:  node tools/dom-tests.mjs [--verbose]
  * Exit:   0 all pass, 1 any fail, 2 harness error.

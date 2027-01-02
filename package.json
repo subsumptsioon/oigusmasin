@@ -9,10 +9,11 @@
   "scripts": {
     "test": "node tools/run-rehkendaja-tests.mjs",
     "test:strip": "node tools/js-strip.test.mjs",
+    "test:scrape": "python3 tools/test_scrape.py",
     "check": "node tools/check-assets.mjs",
     "check:comments": "node tools/strip-comments.mjs --check",
     "contrast": "node tools/contrast-audit.mjs",
-    "verify": "npm test && npm run check && npm run contrast && npm run css && npm run test:strip",
+    "verify": "npm test && npm run test:scrape && npm run check && npm run contrast && npm run css && npm run test:strip",
     "dom": "node tools/dom-tests.mjs",
     "smoke": "node tools/smoke-test.mjs",
     "css": "node tools/check-css.mjs",

@@ -65,7 +65,7 @@ const CASES = [
   // Objects vs blocks, which decide what may follow a `}`.
   ["division after object literal", "const v = o.k / 2;", "const v = o.k / 2;"],
   ["division after call result", "const v = f() / 2;", "const v = f() / 2;"],
-  ["regex after block", "if (a) { b() }\nconst re = /x\\/y/;", "if (a) { b() }\nconst re = /x\\/y/;"],
+  ["regex after block", "if (a) { b() }\n/x/.test(a);", "if (a) { b() }\n/x/.test(a);"],
   ["regex after object literal", "const o = {};\nconst re = /x/;", "const o = {};\nconst re = /x/;"],
 ];
 
