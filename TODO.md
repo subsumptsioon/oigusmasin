@@ -126,7 +126,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Shorten the unit pattern to `gram(?:m(?:i|ides)?)?` and collapse the two `N_RE` branches in `activeRe()` into `else re = N_RE;` (-2 lines).
     - **If we skip it:** Nothing breaks, just redundant regex branches.
 
-19. [ ] **Six copy-pasted HTML table sections in `narkonimekirjad.html`** (`narkonimekirjad.html:L110-343`)
+19. [x] **Six copy-pasted HTML table sections in `narkonimekirjad.html`** (`narkonimekirjad.html:L110-343`)
     - **What this is:** The six collapsible table sections (`#section1` through `#section6`) for narcotics lists I–VI.
     - **Problem:** Around 230 lines of HTML repeat the same `<div class="list-section">...<table>...</table></div>` markup six times even though `renderData(d)` already loops `1..6` over `d.lists`.
     - **Fix:** Render the six `.list-section` blocks in a `1..6` loop in JS, cutting ~180 lines of repeated HTML.
