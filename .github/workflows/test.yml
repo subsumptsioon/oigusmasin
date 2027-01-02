@@ -30,6 +30,9 @@ jobs:
       - name: Run Rehkendaja headless test suites
         run: node tools/run-rehkendaja-tests.mjs
 
+      - name: Scraper unit tests
+        run: python3 tools/test_scrape.py
+
       - name: Static asset / nav integrity check
         run: node tools/check-assets.mjs
 
@@ -41,6 +44,12 @@ jobs:
 
       - name: JS comment-stripper edge cases
         run: node tools/js-strip.test.mjs
+
+      - name: Install Chromium
+        uses: browser-actions/setup-chromium@v1
+
+      - name: DOM regression tests
+        run: node tools/dom-tests.mjs
 
   release-comments:
     runs-on: ubuntu-latest

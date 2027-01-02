@@ -86,7 +86,7 @@ A static site running entirely in each visitor's browser (dozens of legal profes
     - **Fix:** Call `expandSection(list)` when un-collapsing a section in `runSearch()`.
     - **If we skip it:** Screen readers tell assistive-tech users that an open search-result section is collapsed.
 
-13. [ ] **DOM regression tests do not run in pull-request CI, and `scrape.py` has no tests** (`.github/workflows/test.yml:L17-44`, `tools/js-strip.test.mjs:L67-70`)
+13. [x] **DOM regression tests do not run in pull-request CI, and `scrape.py` has no tests** (`.github/workflows/test.yml:L17-44`, `tools/js-strip.test.mjs:L67-70`)
     - **What this is:** The GitHub Actions test workflow (`test.yml`) and unit tests for the repository's scripts.
     - **Problem:** `test.yml` does not run `tools/dom-tests.mjs` (even though `cut-release.yml` already installs Chromium in CI via `browser-actions/setup-chromium@v1`), leaving 4 of the 5 pages untested on pushes and PRs. In addition, `scrape.py` has no tests, and `tools/js-strip.test.mjs:L68-69` claims to test regexes after `}` but puts `const re =` after `}` so `/` is only tested after `=`.
     - **Fix:** Add `browser-actions/setup-chromium@v1` and `node tools/dom-tests.mjs` to `test.yml`, replace `const re = /x/` with `/x/.test(a)` after `}` in `js-strip.test.mjs:L68-69`, and add a small test for `scrape.py`.

@@ -42,7 +42,7 @@ Two things to know before reviving it, both consequences of the branch split:
 - `narkonimekirjad.html` — narcotics lists I–VI (data from `data.json`).
 - `ennetahtaegne-vabastamine.html` — early release.
 - `isikukood.html` — Estonian personal ID / age.
-- `rehkendaja-test.html` — browser test page for Rehkendaja (40 suites / 552 tests).
+- `rehkendaja-test.html` — browser test page for Rehkendaja (40 suites / 553 tests).
 - `rehkendaja-core.js` — **pure** detection+formatting logic shared by Rehkendaja and its tests. No DOM, no side effects. This is what the tests exercise.
 - `nav.js` — single source of truth for the sidebar (`NAV_ITEMS`). Auto-detects active page.
 - `noir.css` — **the only stylesheet.** Tokens, layout, shared components
@@ -77,10 +77,11 @@ regenerate.
 ## Verify before you ship
 ```bash
 npm test        # headless Rehkendaja suites (exit 1 on failure)
+npm run test:scrape # dependency-free scraper unit tests
 npm run check   # local asset/nav integrity
 npm run contrast # WCAG token audit (opaque pairs + tinted grounds + focus ring)
 npm run css     # CSS convention lint (tokens, scales, breakpoints, focus)
-npm run verify  # all four of the above
+npm run verify  # all five of the above
 
 npm run dom     # DOM regression tests for the tool pages (needs `chromium`)
 npm run smoke   # load every page in Chromium, report JS/console errors (needs `chromium`)
@@ -103,16 +104,16 @@ whichever is on `PATH`, or you can point `CHROMIUM` at one.
 The same run from CI is the **Cut release** workflow (Actions → Cut release →
 Run workflow). It needs no secrets — it pushes with the default token, which has
 `contents: write` and `pull-requests: write` for that workflow only.
-`dom`/`smoke` are local-only (not in CI) because they need a Chromium binary.
+The DOM suite also runs in `test.yml`; `smoke` remains local-only.
 `.baseline/css-current.txt` holds a current snapshot baseline (2015 values,
 verified clean). Diff against it before and after any type, spacing or layout
 change — `node tools/css-snapshot.mjs --diff .baseline/css-current.txt` — then
 refresh it with `--save` once the change is accepted. It is scratch, not a
 source of truth; delete and re-create freely. Prefer it to eyeballing: the
 figures are measured, not judged.
-CI: `.github/workflows/test.yml` runs the `verify` steps plus the stripper's own
-edge cases on push/PR to `dev`, and separately checks that `release` carries no
-comments. `.github/workflows/update-data.yml` refreshes `data.json` daily at 04:00
+CI: `.github/workflows/test.yml` runs the `verify` steps, the stripper's own
+edge cases, and the DOM suite on push/PR to `dev`, and separately checks that
+`release` carries no comments. `.github/workflows/update-data.yml` refreshes `data.json` daily at 04:00
 UTC, on both branches. `.github/workflows/cut-release.yml` is the manual button
 that regenerates `release` from `dev` and opens the PR.
 
@@ -135,6 +136,10 @@ that regenerates `release` from `dev` and opens the PR.
   source of truth for tests (no duplicated specs). Extraction is marker-based:
   start `const suites = [];`, end `const output = document.getElementById("output");`.
   If you edit those markers in the HTML, update the runner.
+- `test_scrape.py` — stdlib `unittest` coverage for deterministic scraper helpers:
+  XML effective dates, text cleanup, row continuations, deduplication/corrections,
+  and timestamp-insensitive change detection. PDF parsing itself needs no fixture
+  here; a module stub keeps the tests independent of `pdfplumber`.
 - `check-assets.mjs` — verifies every local `href`/`src` resolves, every
   `NAV_ITEMS` href exists, every page includes `nav.js`+`noir.css` and a
   `#sidebar`, every non-test page is listed in `nav.js`, and every `url()` in a
